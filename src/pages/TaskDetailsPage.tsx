@@ -30,18 +30,12 @@ export const TaskDetailsPage = () => {
   );
   const [task, setTask] = useState<ITask | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadedTaskId, setLoadedTaskId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!id) {
-      setError("Завдання не знайдено.");
-      setIsLoading(false);
-      return;
-    }
+    if (!id) return;
 
     const abortController = new AbortController();
-    setIsLoading(true);
-    setError(null);
     taskRepository
       .getById(id, abortController.signal)
       .then((loadedTask) => {
@@ -49,6 +43,8 @@ export const TaskDetailsPage = () => {
           ...loadedTask,
           ...localTaskDetails[String(loadedTask.id)],
         });
+        setError(null);
+        setLoadedTaskId(id);
       })
       .catch((requestError: unknown) => {
         if (abortController.signal.aborted) return;
@@ -57,15 +53,21 @@ export const TaskDetailsPage = () => {
             ? requestError.message
             : "Не вдалося завантажити завдання.",
         );
-      })
-      .finally(() => {
-        if (!abortController.signal.aborted) setIsLoading(false);
+        setLoadedTaskId(id);
       });
 
     return () => abortController.abort();
   }, [id, localTaskDetails]);
 
-  if (isLoading) {
+  if (!id) {
+    return (
+      <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700">
+        Завдання не знайдено.
+      </p>
+    );
+  }
+
+  if (loadedTaskId !== id) {
     return (
       <p aria-live="polite" className="py-8 text-center text-slate-600">
         Завантаження завдання…
