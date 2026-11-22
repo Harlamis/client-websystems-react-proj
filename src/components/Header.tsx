@@ -19,6 +19,12 @@ export const Header = () => {
           <span className="text-sm text-indigo-100">
             {user?.username ?? ""}
           </span>
+          <Link
+            className="text-sm font-semibold text-indigo-100 underline-offset-4 hover:underline"
+            to="/profile"
+          >
+            Профіль
+          </Link>
           <button
             className="rounded-lg border border-indigo-400 px-3 py-2 text-sm font-semibold text-white transition hover:bg-indigo-600"
             onClick={logout}
