@@ -1,4 +1,5 @@
 import type { ITask } from "../types/ITask";
+import { Link } from "react-router";
 
 const priorityLabels = {
   low: "Низький",
@@ -23,7 +24,6 @@ interface TaskItemProps {
   task: ITask;
   onToggle: (task: ITask) => void;
   onEdit: (task: ITask) => void;
-  onView: (task: ITask) => void;
   onDelete: (task: ITask) => void;
 }
 
@@ -31,7 +31,6 @@ export const TaskItem = ({
   task,
   onToggle,
   onEdit,
-  onView,
   onDelete,
 }: TaskItemProps) => {
   return (
@@ -86,14 +85,13 @@ export const TaskItem = ({
           </div>
         </div>
         <div className="flex shrink-0 flex-col gap-1 sm:flex-row">
-          <button
+          <Link
             aria-label={`Переглянути «${task.title}»`}
             className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            onClick={() => onView(task)}
-            type="button"
+            to={`/task/${encodeURIComponent(task.id)}`}
           >
             Деталі
-          </button>
+          </Link>
           <button
             aria-label={`Редагувати «${task.title}»`}
             className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
