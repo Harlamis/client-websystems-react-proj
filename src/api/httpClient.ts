@@ -7,3 +7,17 @@ export const client = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+client.interceptors.request.use(
+  (config) => {
+    try {
+      const accessToken = JSON.parse(localStorage.getItem("access_token") || "null");
+      if (accessToken) {
+        config.headers["Authorization"] = `Bearer ${accessToken}`;
+      }
+    } catch (error) {
+      console.error("Error parsing access token:", error);
+    }
+    return config;
+  }
+)
