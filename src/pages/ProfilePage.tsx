@@ -8,6 +8,7 @@ const fieldClassName =
 export const ProfilePage = () => {
   const { user } = useAuthContext();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const hasPassword = Boolean(user?.password);
 
   if (!user) {
     return (
@@ -39,16 +40,22 @@ export const ProfilePage = () => {
               className={`${fieldClassName} mt-0`}
               readOnly
               type={isPasswordVisible ? "text" : "password"}
-              value={user.password}
+              value={user.password || ""}
             />
             <button
               className="shrink-0 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              disabled={!hasPassword}
               onClick={() => setIsPasswordVisible((visible) => !visible)}
               type="button"
             >
               {isPasswordVisible ? "Приховати" : "Показати"}
             </button>
           </div>
+          {!hasPassword && (
+            <p className="mt-1 text-xs text-slate-500">
+              Пароль не повертається сервером з міркувань безпеки.
+            </p>
+          )}
         </div>
       </dl>
       <Link
